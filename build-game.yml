@@ -1,0 +1,29 @@
+name: Build BFox-Strike GO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Mock Build
+      shell: pwsh
+      run: |
+        Write-Host "BFox-Strike GO - Mock Build"
+        Write-Host "Creating demo package..."
+
+        New-Item -ItemType Directory -Force -Path "Build"
+        "BFox-Strike GO v1.0" | Out-File "Build\README.txt"
+
+        Compress-Archive -Path "Build\*" -DestinationPath "BFoxStrike-GO-Windows.zip"
+
+    - name: Upload Build
+      uses: actions/upload-artifact@v4
+      with:
+        name: BFoxStrike-GO-Windows
+        path: BFoxStrike-GO-Windows.zip
